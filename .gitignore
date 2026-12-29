@@ -1,0 +1,9 @@
+# Secrets
+.env
+
+# Private: personal goals, progress and the career profile
+goal.md
+progress.md
+*.pdf
+
+node_modules/

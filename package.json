@@ -1,0 +1,11 @@
+{
+  "name": "morning-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "morning": "node --env-file-if-exists=.env src/morning.ts",
+    "test": "node --test"
+  }
+}
