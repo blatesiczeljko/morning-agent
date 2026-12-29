@@ -20,14 +20,28 @@ test("takes one task from each area first, then the extras, then tasks with no p
   assert.deepEqual(ids(tasks), ["T-5", "T-4", "T-3", "T-6", "T-1"]);
 });
 
-test("inside an area: overdue, then due today, then the lower number", () => {
+test("inside an area: overdue, due today, due later, then no due date", () => {
   const tasks = [
     task(1, "Portfolio"),
     task(2, "Portfolio", "2030-05-20"),
     task(3, "Portfolio", TODAY),
     task(4, "Portfolio", "2030-05-14"),
   ];
-  assert.deepEqual(ids(tasks), ["T-4", "T-3", "T-1", "T-2"]);
+  assert.deepEqual(ids(tasks), ["T-4", "T-3", "T-2", "T-1"]);
+});
+
+test("a task due tomorrow comes before a task with no due date", () => {
+  assert.deepEqual(ids([task(1, "Portfolio"), task(2, "Portfolio", "2030-05-16")]), ["T-2", "T-1"]);
+});
+
+test("earlier due dates come first, also among overdue tasks", () => {
+  const tasks = [
+    task(1, "Portfolio", "2030-05-20"),
+    task(2, "Portfolio", "2030-05-16"),
+    task(3, "Portfolio", "2030-05-14"),
+    task(4, "Portfolio", "2030-05-10"),
+  ];
+  assert.deepEqual(ids(tasks), ["T-4", "T-3", "T-2", "T-1"]);
 });
 
 test("never plans more than 5 tasks, and still includes every area", () => {

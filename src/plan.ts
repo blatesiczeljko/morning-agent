@@ -37,11 +37,13 @@ export function workDay(now: Date): string {
   return new Intl.DateTimeFormat("en-CA", { timeZone: TIME_ZONE }).format(shifted);
 }
 
-// Lower comes first. YYYY-MM-DD text sorts in date order, so < works on it.
-function urgency(task: Task, today: string): number {
-  if (task.dueDate !== null && task.dueDate < today) return 0; // overdue
-  if (task.dueDate === today) return 1;
-  return 2; // due later, or no due date
+// Earlier due date first, no due date last, then the lower task number.
+// YYYY-MM-DD text sorts in date order, so < works on it.
+function byDueDate(a: Task, b: Task): number {
+  if (a.dueDate === b.dueDate) return a.number - b.number;
+  if (a.dueDate === null) return 1;
+  if (b.dueDate === null) return -1;
+  return a.dueDate < b.dueDate ? -1 : 1;
 }
 
 function dueText(task: Task, today: string): string {
@@ -52,9 +54,7 @@ function dueText(task: Task, today: string): string {
 }
 
 export function makePlan(tasks: Task[], today: string): PlannedTask[] {
-  const sorted = [...tasks].sort(
-    (a, b) => urgency(a, today) - urgency(b, today) || a.number - b.number,
-  );
+  const sorted = [...tasks].sort(byDueDate);
 
   // Step 1: the first task from each real area, so no area is forgotten.
   const firsts = AREA_ORDER.filter((area) => area !== "Other").flatMap(

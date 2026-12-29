@@ -36,7 +36,7 @@ The rules:
 
 1. Take the most urgent task from each area: portfolio, learning, LinkedIn/Upwork.
 2. Fill the free places, up to 5, with the other tasks from those areas, then with everything else.
-3. "Most urgent" means overdue, then due today, then the lower task number.
+3. "Most urgent" means the earliest due date, so overdue tasks come first. Tasks with no due date come last. If two tasks are equal, the lower task number wins.
 4. The day changes at 05:00, not at midnight, because I work until 01:00.
 
 ## Result
@@ -65,7 +65,9 @@ Run the tests with `npm test`. They use made-up data and need no key.
 
 ## What the agent got wrong and how I fixed it
 
-No mistakes found yet; it has only had its first few runs on my real board so far. I record each one in [mistakes.md](mistakes.md) with the data that proves it.
+**A task with no due date came before a task due tomorrow.** The first rule treated "due later" and "no due date" as equally urgent, so the lower task number won. One of the tests expected the wrong order, so all tests passed. A review of the code found it. I added two tests that failed, then changed the rule to compare the due dates themselves.
+
+It has only had its first few runs on my real board so far. I record each mistake in [mistakes.md](mistakes.md) with the data that proves it.
 
 ## Limits and next steps
 
