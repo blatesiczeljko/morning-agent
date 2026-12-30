@@ -1,5 +1,7 @@
 # Morning agent
 
+[![Tests](https://github.com/blatesiczeljko/morning-agent/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/blatesiczeljko/morning-agent/actions/workflows/test.yml)
+
 A small command-line tool that reads my open Linear tasks and shows a short, ordered plan for the day, with a reason for each task. It only reads from Linear and never changes anything.
 
 This first version uses fixed rules, not an AI model. AI suggestions are the next step.
