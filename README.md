@@ -65,6 +65,13 @@ You need Node.js 24 or newer (I tested it on version 26). There are no packages 
 
 Run the tests with `npm test`. They use made-up data and need no key.
 
+## Run it on GitHub Actions
+
+The [Morning plan](.github/workflows/morning.yml) workflow runs on working days at 08:47 Banja Luka time, or when I press **Run workflow**.
+
+- The Linear key is a repository secret called `LINEAR_API_KEY`, with Read permission only. It is never in the code.
+- This repository is public, so the logs are public too. On GitHub Actions the agent prints task IDs and reasons, but never task titles. A test checks this.
+
 ## What the agent got wrong and how I fixed it
 
 **A task with no due date came before a task due tomorrow.** The first rule treated "due later" and "no due date" as equally urgent, so the lower task number won. One of the tests expected the wrong order, so all tests passed. A review of the code found it. I added two tests that failed, then changed the rule to compare the due dates themselves.
